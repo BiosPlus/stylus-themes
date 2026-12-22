@@ -1,6 +1,7 @@
 /* Old Reddit (with RES nightmode support) — OLED true-black theme */
 
-:root {
+:root,
+html.res-nightmode {
   color-scheme: dark;
   --oled-bg: #000000;
   --oled-surface-1: #060606;
@@ -21,110 +22,112 @@
   --oled-warn: #a65c3a;
 }
 
-/* Pure black base canvas (overrides RES nightmode rgb(38, 38, 38)) */
+/* Pure black base canvas (beats RES nightmode's late-injected !important rules) */
 html,
-html.res-nightmode,
+html.res-nightmode.res-nightmode,
 body,
-body.res-nightmode,
-.res-nightmode body,
+html.res-nightmode.res-nightmode body,
 div[role="main"],
-.res-nightmode div[role="main"],
+html.res-nightmode.res-nightmode body div[role="main"],
 .content,
-.res-nightmode .content,
+html.res-nightmode.res-nightmode body .content,
 .side,
-.res-nightmode .side,
+html.res-nightmode.res-nightmode body .side,
 .sitetable,
-.res-nightmode .sitetable,
+html.res-nightmode.res-nightmode body .sitetable,
 .nestedlisting,
-.res-nightmode .nestedlisting,
+html.res-nightmode.res-nightmode body .nestedlisting,
 .commentarea,
-.res-nightmode .commentarea,
+html.res-nightmode.res-nightmode body .commentarea,
 .linklisting,
-.res-nightmode .linklisting,
+html.res-nightmode.res-nightmode body .linklisting,
 .searchpane,
-.res-nightmode .searchpane,
+html.res-nightmode.res-nightmode body .searchpane,
 .footer-parent,
-.res-nightmode .footer-parent,
+html.res-nightmode.res-nightmode body .footer-parent,
 .footer,
-.res-nightmode .footer {
+html.res-nightmode.res-nightmode body .footer {
   background-color: var(--oled-bg) !important;
+  background-image: none !important;
   color: var(--oled-text) !important;
 }
 
 /* Static UI chrome — dimmed slightly to reduce uneven OLED wear */
-#header[role="banner"],
-#sr-header-area,
-.side {
+html body #header[role="banner"],
+html body #sr-header-area,
+html body .side {
   opacity: 0.72;
   transition: opacity 0.18s ease;
 }
 
-#header[role="banner"]:hover,
-#header[role="banner"]:focus-within,
-#sr-header-area:hover,
-#sr-header-area:focus-within,
-.side:hover,
-.side:focus-within {
+html body #header[role="banner"]:hover,
+html body #header[role="banner"]:focus-within,
+html body #sr-header-area:hover,
+html body #sr-header-area:focus-within,
+html body .side:hover,
+html body .side:focus-within {
   opacity: 1;
 }
 
 /* Header banner (overrides RES nightmode rgb(105, 105, 105)) */
 #header[role="banner"],
-.res-nightmode #header[role="banner"],
+html.res-nightmode.res-nightmode body #header[role="banner"],
 #header,
-.res-nightmode #header,
+html.res-nightmode.res-nightmode body #header,
 #header-bottom-left,
-.res-nightmode #header-bottom-left {
+html.res-nightmode.res-nightmode body #header-bottom-left {
   background-color: var(--oled-surface-2) !important;
+  background-image: none !important;
   border-bottom: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
 }
 
 /* Subreddit shortcut bar & RES controls (overrides bright rgb(204, 204, 204)) */
 #sr-header-area,
-.res-nightmode #sr-header-area,
+html.res-nightmode.res-nightmode body #sr-header-area,
 #sr-header-area .drop-choices,
-.res-nightmode #sr-header-area .drop-choices,
+html.res-nightmode.res-nightmode body #sr-header-area .drop-choices,
 #RESShortcutsEditContainer,
-.res-nightmode #RESShortcutsEditContainer,
+html.res-nightmode.res-nightmode body #RESShortcutsEditContainer,
 #RESShortcutsSort,
-.res-nightmode #RESShortcutsSort,
+html.res-nightmode.res-nightmode body #RESShortcutsSort,
 #RESShortcutsLeft,
-.res-nightmode #RESShortcutsLeft,
+html.res-nightmode.res-nightmode body #RESShortcutsLeft,
 #RESShortcutsRight,
-.res-nightmode #RESShortcutsRight,
+html.res-nightmode.res-nightmode body #RESShortcutsRight,
 #RESShortcutsAdd,
-.res-nightmode #RESShortcutsAdd,
+html.res-nightmode.res-nightmode body #RESShortcutsAdd,
 #RESShortcutsViewport,
-.res-nightmode #RESShortcutsViewport,
+html.res-nightmode.res-nightmode body #RESShortcutsViewport,
 #RESShortcuts,
-.res-nightmode #RESShortcuts {
+html.res-nightmode.res-nightmode body #RESShortcuts {
   background-color: var(--oled-surface-1) !important;
   border-color: var(--oled-border) !important;
   color: var(--oled-text-muted) !important;
 }
 
+html.res-nightmode.res-nightmode body #sr-header-area,
 #sr-header-area {
   border-bottom: 1px solid var(--oled-border) !important;
 }
 
 #sr-header-area a,
-.res-nightmode #sr-header-area a,
+html.res-nightmode.res-nightmode body #sr-header-area a,
 #RESShortcuts a,
-.res-nightmode #RESShortcuts a {
+html.res-nightmode.res-nightmode body #RESShortcuts a {
   color: var(--oled-text-muted) !important;
 }
 
 #sr-header-area a:hover,
-.res-nightmode #sr-header-area a:hover,
+html.res-nightmode.res-nightmode body #sr-header-area a:hover,
 #RESShortcuts a:hover,
-.res-nightmode #RESShortcuts a:hover {
+html.res-nightmode.res-nightmode body #RESShortcuts a:hover {
   color: var(--oled-text-bright) !important;
 }
 
 /* User bar (overrides rgb(51, 51, 51)) */
 #header-bottom-right,
-.res-nightmode #header-bottom-right {
+html.res-nightmode.res-nightmode body #header-bottom-right {
   background-color: var(--oled-surface-3) !important;
   border-top: 1px solid var(--oled-border) !important;
   border-left: 1px solid var(--oled-border) !important;
@@ -132,18 +135,18 @@ div[role="main"],
 }
 
 #header-bottom-right a,
-.res-nightmode #header-bottom-right a {
+html.res-nightmode.res-nightmode body #header-bottom-right a {
   color: var(--oled-text) !important;
 }
 
 /* Navigation tabs */
 .tabmenu,
-.res-nightmode .tabmenu {
+html.res-nightmode.res-nightmode body .tabmenu {
   background-color: transparent !important;
 }
 
 .tabmenu li a,
-.res-nightmode .tabmenu li a {
+html.res-nightmode.res-nightmode body .tabmenu li a {
   background-color: var(--oled-surface-1) !important;
   border: 1px solid var(--oled-border) !important;
   border-bottom: none !important;
@@ -151,13 +154,13 @@ div[role="main"],
 }
 
 .tabmenu li a:hover,
-.res-nightmode .tabmenu li a:hover {
+html.res-nightmode.res-nightmode body .tabmenu li a:hover {
   background-color: var(--oled-surface-hover) !important;
   color: var(--oled-text-bright) !important;
 }
 
 .tabmenu li.selected a,
-.res-nightmode .tabmenu li.selected a {
+html.res-nightmode.res-nightmode body .tabmenu li.selected a {
   background-color: var(--oled-bg) !important;
   border-color: var(--oled-border-strong) !important;
   color: var(--oled-text-bright) !important;
@@ -166,100 +169,101 @@ div[role="main"],
 /* Posts & links */
 .link,
 [data-type="link"],
-.res-nightmode .link,
-.res-nightmode [data-type="link"] {
+html.res-nightmode.res-nightmode body .link,
+html.res-nightmode.res-nightmode body [data-type="link"],
+html.res-nightmode.res-nightmode body .thing.link {
   background-color: var(--oled-bg) !important;
   border-bottom: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
 }
 
 .link.last-clicked,
-.res-nightmode .link.last-clicked {
+html.res-nightmode.res-nightmode body .link.last-clicked {
   border: 1px dashed var(--oled-border-strong) !important;
 }
 
 .title,
 a.title,
-.res-nightmode a.title,
+html.res-nightmode.res-nightmode body a.title,
 .link .title,
-.res-nightmode .link .title {
+html.res-nightmode.res-nightmode body .link .title {
   color: var(--oled-text-bright) !important;
 }
 
 a.title:visited,
-.res-nightmode a.title:visited,
+html.res-nightmode.res-nightmode body a.title:visited,
 .link .title:visited,
-.res-nightmode .link .title:visited {
+html.res-nightmode.res-nightmode body .link .title:visited {
   color: var(--oled-text-visited) !important;
 }
 
 a,
-.res-nightmode a {
+html.res-nightmode.res-nightmode body a {
   color: var(--oled-accent) !important;
 }
 
 a:visited,
-.res-nightmode a:visited {
+html.res-nightmode.res-nightmode body a:visited {
   color: var(--oled-text-visited) !important;
 }
 
 a:hover,
-.res-nightmode a:hover {
+html.res-nightmode.res-nightmode body a:hover {
   color: var(--oled-accent-hover) !important;
 }
 
 /* Muted metadata, domains, ranks, action buttons */
 .tagline,
 .tagline a,
-.res-nightmode .tagline,
+html.res-nightmode.res-nightmode body .tagline,
 .domain,
 .domain a,
-.res-nightmode .domain,
-.res-nightmode .domain a,
+html.res-nightmode.res-nightmode body .domain,
+html.res-nightmode.res-nightmode body .domain a,
 .rank,
-.res-nightmode .rank,
+html.res-nightmode.res-nightmode body .rank,
 .score,
-.res-nightmode .score,
+html.res-nightmode.res-nightmode body .score,
 .entry .buttons li a,
-.res-nightmode .entry .buttons li a,
+html.res-nightmode.res-nightmode body .entry .buttons li a,
 .nextprev,
-.res-nightmode .nextprev {
+html.res-nightmode.res-nightmode body .nextprev {
   color: var(--oled-text-muted) !important;
 }
 
-/* Nested RES comment boxes (alternating subtle #060606 / #0a0a0a) */
+/* Nested RES comment boxes (both .res-nightmode and .res-commentBoxes live on <html>) */
 .comment,
 [data-type="comment"],
-.res-nightmode .comment,
-.res-nightmode [data-type="comment"],
-.res-nightmode .res-commentBoxes .comment,
-.res-commentBoxes .comment {
+html.res-nightmode.res-nightmode body .comment,
+html.res-nightmode.res-nightmode body [data-type="comment"],
+html.res-nightmode.res-commentBoxes body .commentarea .thing.comment,
+html.res-nightmode.res-commentBoxes body .comment {
   background-color: var(--oled-surface-1) !important;
   border: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
   box-shadow: none !important;
 }
 
-.res-commentBoxes .comment .comment,
-.res-nightmode .res-commentBoxes .comment .comment,
-.res-commentBoxes .comment .comment .comment .comment,
-.res-nightmode .res-commentBoxes .comment .comment .comment .comment,
-.res-commentBoxes .comment .comment .comment .comment .comment .comment,
-.res-nightmode .res-commentBoxes .comment .comment .comment .comment .comment .comment {
+html.res-commentBoxes body .comment .comment,
+html.res-nightmode.res-commentBoxes body .commentarea .comment .comment,
+html.res-commentBoxes body .comment .comment .comment .comment,
+html.res-nightmode.res-commentBoxes body .commentarea .comment .comment .comment .comment,
+html.res-commentBoxes body .comment .comment .comment .comment .comment .comment,
+html.res-nightmode.res-commentBoxes body .commentarea .comment .comment .comment .comment .comment .comment {
   background-color: var(--oled-surface-3) !important;
   border-color: var(--oled-border) !important;
 }
 
-.res-commentBoxes .comment .comment .comment,
-.res-nightmode .res-commentBoxes .comment .comment .comment,
-.res-commentBoxes .comment .comment .comment .comment .comment,
-.res-nightmode .res-commentBoxes .comment .comment .comment .comment .comment {
+html.res-commentBoxes body .comment .comment .comment,
+html.res-nightmode.res-commentBoxes body .commentarea .comment .comment .comment,
+html.res-commentBoxes body .comment .comment .comment .comment .comment,
+html.res-nightmode.res-commentBoxes body .commentarea .comment .comment .comment .comment .comment {
   background-color: var(--oled-surface-1) !important;
   border-color: var(--oled-border) !important;
 }
 
 .comment.collapsed,
-.res-nightmode .comment.collapsed {
+html.res-nightmode.res-nightmode body .comment.collapsed {
   background-color: var(--oled-bg) !important;
 }
 
@@ -267,15 +271,15 @@ a:hover,
 .md,
 .usertext-body,
 .usertext-body .md,
-.res-nightmode .md,
-.res-nightmode .usertext-body,
-.res-nightmode .usertext-body .md {
+html.res-nightmode.res-nightmode body .md,
+html.res-nightmode.res-nightmode body .usertext-body,
+html.res-nightmode.res-nightmode body .usertext-body .md {
   background-color: transparent !important;
   color: var(--oled-text) !important;
 }
 
 .link .usertext-body .md,
-.res-nightmode .link .usertext-body .md {
+html.res-nightmode.res-nightmode body .link .usertext-body .md {
   background-color: var(--oled-surface-1) !important;
   border: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
@@ -283,15 +287,15 @@ a:hover,
 
 .md pre,
 .md code,
-.res-nightmode .md pre,
-.res-nightmode .md code {
+html.res-nightmode.res-nightmode body .md pre,
+html.res-nightmode.res-nightmode body .md code {
   background-color: var(--oled-surface-3) !important;
   border: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
 }
 
 .md blockquote,
-.res-nightmode .md blockquote {
+html.res-nightmode.res-nightmode body .md blockquote {
   background-color: var(--oled-surface-1) !important;
   border-left: 2px solid var(--oled-border-strong) !important;
   color: var(--oled-text-muted) !important;
@@ -300,9 +304,9 @@ a:hover,
 .md table,
 .md th,
 .md td,
-.res-nightmode .md table,
-.res-nightmode .md th,
-.res-nightmode .md td {
+html.res-nightmode.res-nightmode body .md table,
+html.res-nightmode.res-nightmode body .md th,
+html.res-nightmode.res-nightmode body .md td {
   background-color: var(--oled-surface-1) !important;
   border: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
@@ -310,7 +314,7 @@ a:hover,
 
 .md hr,
 hr,
-.res-nightmode hr {
+html.res-nightmode.res-nightmode body hr {
   background-color: var(--oled-border) !important;
   border-color: var(--oled-border) !important;
   color: var(--oled-border) !important;
@@ -322,10 +326,11 @@ hr,
 .titlebox,
 .linkinfo,
 .infobar,
-.res-nightmode .titlebox,
-.res-nightmode .linkinfo,
-.res-nightmode .infobar,
-.res-nightmode .sidebox .spacer {
+html.res-nightmode.res-nightmode body .side .spacer,
+html.res-nightmode.res-nightmode body .titlebox,
+html.res-nightmode.res-nightmode body .linkinfo,
+html.res-nightmode.res-nightmode body .infobar,
+html.res-nightmode.res-nightmode body .sidebox .spacer {
   background-color: var(--oled-surface-1) !important;
   border: 1px solid var(--oled-border) !important;
   color: var(--oled-text) !important;
@@ -333,8 +338,8 @@ hr,
 
 .morelink,
 .morelink a,
-.res-nightmode .morelink,
-.res-nightmode .morelink a {
+html.res-nightmode.res-nightmode body .morelink,
+html.res-nightmode.res-nightmode body .morelink a {
   background: var(--oled-surface-3) !important;
   background-image: none !important;
   border: 1px solid var(--oled-border-strong) !important;
@@ -342,7 +347,7 @@ hr,
 }
 
 .morelink .nub,
-.res-nightmode .morelink .nub {
+html.res-nightmode.res-nightmode body .morelink .nub {
   display: none !important;
 }
 
@@ -352,11 +357,11 @@ textarea,
 select,
 button,
 #shortlink-text,
-.res-nightmode input,
-.res-nightmode textarea,
-.res-nightmode select,
-.res-nightmode button,
-.res-nightmode #shortlink-text,
+html.res-nightmode.res-nightmode body input,
+html.res-nightmode.res-nightmode body textarea,
+html.res-nightmode.res-nightmode body select,
+html.res-nightmode.res-nightmode body button,
+html.res-nightmode.res-nightmode body #shortlink-text,
 textarea[data-event-action="comment"] {
   background-color: var(--oled-surface-2) !important;
   border: 1px solid var(--oled-border) !important;
@@ -367,9 +372,9 @@ textarea[data-event-action="comment"] {
 input:focus,
 textarea:focus,
 select:focus,
-.res-nightmode input:focus,
-.res-nightmode textarea:focus,
-.res-nightmode select:focus {
+html.res-nightmode.res-nightmode body input:focus,
+html.res-nightmode.res-nightmode body textarea:focus,
+html.res-nightmode.res-nightmode body select:focus {
   background-color: var(--oled-surface-hover) !important;
   border-color: var(--oled-accent) !important;
   outline: none !important;
@@ -377,8 +382,8 @@ select:focus,
 
 button:hover,
 input[type="submit"]:hover,
-.res-nightmode button:hover,
-.res-nightmode input[type="submit"]:hover {
+html.res-nightmode.res-nightmode body button:hover,
+html.res-nightmode.res-nightmode body input[type="submit"]:hover {
   background-color: var(--oled-surface-hover) !important;
   border-color: var(--oled-border-strong) !important;
   color: var(--oled-text-bright) !important;
@@ -386,19 +391,19 @@ input[type="submit"]:hover,
 
 /* RES popups, toggles, dropdowns */
 #REScommentSubToggle,
-.res-nightmode #REScommentSubToggle,
+html.res-nightmode.res-nightmode body #REScommentSubToggle,
 .RESDialogSmall,
-.res-nightmode .RESDialogSmall,
+html.res-nightmode.res-nightmode body .RESDialogSmall,
 .RESDropdownList,
-.res-nightmode .RESDropdownList,
+html.res-nightmode.res-nightmode body .RESDropdownList,
 .guider,
-.res-nightmode .guider,
+html.res-nightmode.res-nightmode body .guider,
 .drop-choices,
-.res-nightmode .drop-choices,
+html.res-nightmode.res-nightmode body .drop-choices,
 .dropdown.lightdrop .drop-choices,
-.res-nightmode .dropdown.lightdrop .drop-choices,
+html.res-nightmode.res-nightmode body .dropdown.lightdrop .drop-choices,
 .markdownEditor-wrapper,
-.res-nightmode .markdownEditor-wrapper,
+html.res-nightmode.res-nightmode body .markdownEditor-wrapper,
 [role="dialog"],
 [role="menu"],
 [role="listbox"] {
@@ -411,15 +416,15 @@ input[type="submit"]:hover,
 /* Desaturated user tags, OP / mod / admin badges, and flairs */
 .flair,
 .linkflairlabel,
-.res-nightmode .flair,
-.res-nightmode .linkflairlabel {
+html.res-nightmode.res-nightmode body .flair,
+html.res-nightmode.res-nightmode body .linkflairlabel {
   background-color: var(--oled-surface-hover) !important;
   border: 1px solid var(--oled-border-strong) !important;
   color: var(--oled-text) !important;
 }
 
 .tagline .submitter,
-.res-nightmode .tagline .submitter,
+html.res-nightmode.res-nightmode body .tagline .submitter,
 .submitter {
   background-color: var(--oled-op-bg) !important;
   color: var(--oled-text-bright) !important;
@@ -428,7 +433,7 @@ input[type="submit"]:hover,
 }
 
 .tagline .moderator,
-.res-nightmode .tagline .moderator,
+html.res-nightmode.res-nightmode body .tagline .moderator,
 .moderator {
   background-color: var(--oled-mod-bg) !important;
   color: var(--oled-text-bright) !important;
@@ -437,7 +442,7 @@ input[type="submit"]:hover,
 }
 
 .tagline .admin,
-.res-nightmode .tagline .admin,
+html.res-nightmode.res-nightmode body .tagline .admin,
 .admin {
   background-color: var(--oled-admin-bg) !important;
   color: var(--oled-text-bright) !important;
@@ -447,8 +452,8 @@ input[type="submit"]:hover,
 
 .nsfw-stamp,
 .spoiler-stamp,
-.res-nightmode .nsfw-stamp,
-.res-nightmode .spoiler-stamp {
+html.res-nightmode.res-nightmode body .nsfw-stamp,
+html.res-nightmode.res-nightmode body .spoiler-stamp {
   background-color: transparent !important;
   border: 1px solid var(--oled-warn) !important;
   color: var(--oled-warn) !important;
