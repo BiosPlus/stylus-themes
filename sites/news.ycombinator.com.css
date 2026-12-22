@@ -1,0 +1,142 @@
+/* Hacker News — OLED true-black theme */
+
+:root {
+  color-scheme: dark;
+  --oled-bg: #000000;
+  --oled-surface: #080808;
+  --oled-surface-hover: #0c0c0c;
+  --oled-border: #1c1c1c;
+  --oled-text: #d0d0d0;
+  --oled-text-muted: #8a8a8a;
+  --oled-text-visited: #6e6e6e;
+  --oled-accent: #b85c24;
+}
+
+html,
+body,
+#hnmain,
+table,
+tbody,
+tr,
+td {
+  background-color: var(--oled-bg) !important;
+  color: var(--oled-text) !important;
+}
+
+/* Top navigation bar — dimmed static chrome to reduce uneven OLED wear */
+#hnmain > tbody > tr:first-child > td {
+  background-color: var(--oled-surface) !important;
+  border-bottom: 1px solid var(--oled-border) !important;
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+}
+
+#hnmain > tbody > tr:first-child > td:hover,
+#hnmain > tbody > tr:first-child > td:focus-within {
+  opacity: 1;
+}
+
+#hnmain > tbody > tr:first-child a,
+.pagetop,
+.pagetop a,
+.hnname a {
+  color: var(--oled-text) !important;
+}
+
+.hnname a {
+  color: var(--oled-accent) !important;
+  font-weight: 600;
+}
+
+/* Links and story titles */
+a:link,
+.titleline > a {
+  color: var(--oled-text) !important;
+}
+
+a:visited,
+.titleline > a:visited {
+  color: var(--oled-text-visited) !important;
+}
+
+a:hover {
+  color: #e0e0e0 !important;
+  text-decoration: underline;
+}
+
+/* Muted metadata, ranks, domains, subtext */
+.rank,
+.sitebit,
+.sitestr,
+.subtext,
+.subtext a,
+.subline,
+.subline a,
+.comhead,
+.comhead a,
+.age,
+.age a,
+.yclinks,
+.yclinks a,
+.c5a,
+.c73,
+.c82,
+.c88,
+.c9c,
+.cae,
+.cbe,
+.cce,
+.cdd {
+  color: var(--oled-text-muted) !important;
+}
+
+/* Comment text and code blocks */
+.commtext,
+.toptext {
+  color: var(--oled-text) !important;
+}
+
+.commtext pre,
+.commtext code,
+.toptext pre,
+.toptext code {
+  background-color: var(--oled-surface) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+/* Form controls (search, reply box, login) */
+input,
+textarea,
+select {
+  background-color: var(--oled-surface) !important;
+  color: var(--oled-text) !important;
+  border: 1px solid var(--oled-border) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  background-color: var(--oled-surface-hover) !important;
+  border-color: var(--oled-accent) !important;
+  outline: none;
+}
+
+input[type="submit"],
+button {
+  background-color: var(--oled-surface-hover) !important;
+  color: var(--oled-text) !important;
+  border: 1px solid var(--oled-border) !important;
+  cursor: pointer;
+}
+
+/* Subtle horizontal divider above footer */
+td[bgcolor="#ff6600"] {
+  background-color: var(--oled-border) !important;
+}
+
+/* Keep the Y Combinator logo crisp without global inversion */
+img[src*="y18"] {
+  border: 1px solid var(--oled-border) !important;
+  opacity: 0.85;
+}

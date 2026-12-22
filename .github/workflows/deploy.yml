@@ -1,0 +1,144 @@
+name: Deploy OLED Themes to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build OLED UserCSS bundle
+        run: ./scripts/build.sh
+
+      - name: Generate landing page
+        run: |
+          set -euo pipefail
+          VERSION="$(sed -nE 's/^@version[[:space:]]+(.+)$/\1/p' dist/oled.user.css | head -n 1)"
+
+          DOMAIN_ITEMS=""
+          while IFS= read -r file; do
+            domain="$(basename "$file" .css)"
+            DOMAIN_ITEMS="${DOMAIN_ITEMS}      <li><code>${domain}</code></li>"$'\n'
+          done < <(find sites -maxdepth 1 -type f -name '*.css' | LC_ALL=C sort)
+
+          cat > dist/index.html <<EOF
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>OLED Themes</title>
+            <style>
+              :root { color-scheme: dark; }
+              body {
+                margin: 0;
+                padding: 2.5rem 1.25rem;
+                background: #000000;
+                color: #d0d0d0;
+                font: 15px/1.6 system-ui, -apple-system, sans-serif;
+              }
+              main {
+                max-width: 640px;
+                margin: 0 auto;
+              }
+              h1 {
+                margin: 0 0 0.5rem;
+                font-size: 1.6rem;
+                color: #d6d6d6;
+              }
+              p, .meta {
+                color: #8a8a8a;
+              }
+              .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+                margin: 1.5rem 0 2rem;
+              }
+              .btn {
+                display: inline-block;
+                padding: 0.65rem 1rem;
+                background: #0a0a0a;
+                color: #d6d6d6;
+                border: 1px solid #1c1c1c;
+                border-radius: 6px;
+                text-decoration: none;
+                font-weight: 500;
+              }
+              .btn:hover {
+                background: #121212;
+                border-color: #333333;
+              }
+              h2 {
+                font-size: 1rem;
+                margin: 2rem 0 0.75rem;
+                color: #cccccc;
+              }
+              ul {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                border: 1px solid #1c1c1c;
+                border-radius: 6px;
+                background: #060606;
+              }
+              li {
+                padding: 0.55rem 0.9rem;
+                border-bottom: 1px solid #1c1c1c;
+              }
+              li:last-child {
+                border-bottom: none;
+              }
+              code {
+                font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                font-size: 0.92em;
+                color: #cccccc;
+              }
+            </style>
+          </head>
+          <body>
+            <main>
+              <h1>OLED Themes</h1>
+              <p>True-black Stylus UserCSS bundle tuned for OLED displays and reduced static pixel wear.</p>
+              <p class="meta">Version: <code>${VERSION}</code></p>
+              <div class="actions">
+                <a class="btn" href="./oled.user.css">Install in Stylus (oled.user.css)</a>
+                <a class="btn" href="./userContent.css">Firefox userContent.css</a>
+              </div>
+              <h2>Included Domains</h2>
+              <ul>
+          ${DOMAIN_ITEMS}    </ul>
+            </main>
+          </body>
+          </html>
+          EOF
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
