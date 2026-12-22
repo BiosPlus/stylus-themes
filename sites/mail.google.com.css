@@ -1,0 +1,276 @@
+/* Gmail — OLED true-black theme */
+
+:root,
+html,
+body,
+body > div,
+#gb,
+[role="banner"],
+[role="navigation"],
+[role="main"],
+[role="complementary"],
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  color-scheme: dark !important;
+
+  /* Theme palette */
+  --oled-bg: #000000;
+  --oled-surface-1: #060606;
+  --oled-surface-2: #080808;
+  --oled-surface-3: #0a0a0a;
+  --oled-surface-hover: #0c0c0c;
+  --oled-border: #1c1c1c;
+  --oled-border-strong: #2e2e2e;
+  --oled-text: #d0d0d0;
+  --oled-text-bright: #d6d6d6;
+  --oled-text-muted: #8e8e8e;
+  --oled-primary: #6a9fd4;
+  --oled-primary-container: #0f253d;
+  --oled-secondary: #5fa3c7;
+  --oled-secondary-container: #0c2636;
+  --oled-tertiary: #5da373;
+  --oled-tertiary-container: #0d2616;
+  --oled-error: #c76b66;
+  --oled-error-container: #2e1210;
+
+  /* Root mask token */
+  --mask-color: rgba(0, 0, 0, 0) !important;
+
+  /* Google Material 3 system color tokens */
+  --gm3-sys-color-background: #000000 !important;
+  --gm3-sys-color-surface: #000000 !important;
+  --gm3-sys-color-surface-bright: #080808 !important;
+  --gm3-sys-color-surface-dim: #060606 !important;
+  --gm3-sys-color-surface-variant: #0c0c0c !important;
+  --gm3-sys-color-surface-container-lowest: #000000 !important;
+  --gm3-sys-color-surface-container-low: #060606 !important;
+  --gm3-sys-color-surface-container: #080808 !important;
+  --gm3-sys-color-surface-container-high: #0a0a0a !important;
+  --gm3-sys-color-surface-container-highest: #0c0c0c !important;
+
+  --gm3-sys-color-on-background: #d0d0d0 !important;
+  --gm3-sys-color-on-surface: #d0d0d0 !important;
+  --gm3-sys-color-on-surface-variant: #8e8e8e !important;
+
+  --gm3-sys-color-inverse-surface: #1c1c1c !important;
+  --gm3-sys-color-inverse-on-surface: #d6d6d6 !important;
+  --gm3-sys-color-inverse-primary: #6a9fd4 !important;
+
+  --gm3-sys-color-outline: #2e2e2e !important;
+  --gm3-sys-color-outline-variant: #1c1c1c !important;
+
+  /* Desaturated accents */
+  --gm3-sys-color-primary: #6a9fd4 !important;
+  --gm3-sys-color-on-primary: #061424 !important;
+  --gm3-sys-color-primary-container: #0f253d !important;
+  --gm3-sys-color-on-primary-container: #b5d0eb !important;
+  --gm3-sys-color-primary-fixed: #0f253d !important;
+  --gm3-sys-color-primary-fixed-dim: #6a9fd4 !important;
+  --gm3-sys-color-on-primary-fixed: #d0d0d0 !important;
+  --gm3-sys-color-on-primary-fixed-variant: #8ab4de !important;
+
+  --gm3-sys-color-secondary: #5fa3c7 !important;
+  --gm3-sys-color-on-secondary: #04151f !important;
+  --gm3-sys-color-secondary-container: #0c2636 !important;
+  --gm3-sys-color-on-secondary-container: #a8cfe3 !important;
+  --gm3-sys-color-secondary-fixed: #0c2636 !important;
+  --gm3-sys-color-secondary-fixed-dim: #5fa3c7 !important;
+  --gm3-sys-color-on-secondary-fixed: #d0d0d0 !important;
+  --gm3-sys-color-on-secondary-fixed-variant: #85bad6 !important;
+
+  --gm3-sys-color-tertiary: #5da373 !important;
+  --gm3-sys-color-on-tertiary: #061a0c !important;
+  --gm3-sys-color-tertiary-container: #0d2616 !important;
+  --gm3-sys-color-on-tertiary-container: #a8d4b6 !important;
+
+  --gm3-sys-color-error: #c76b66 !important;
+  --gm3-sys-color-on-error: #1f0a09 !important;
+  --gm3-sys-color-error-container: #2e1210 !important;
+  --gm3-sys-color-on-error-container: #e0a8a5 !important;
+
+  --gm3-sys-color-scrim: #000000 !important;
+  --gm3-sys-color-shadow: #000000 !important;
+
+  /* Gmail OneGoogle header & search tokens */
+  --og-transparent-theme-searchform-background: #080808 !important;
+  --og-search-form-input-color: #d0d0d0 !important;
+  --og-search-form-placeholder-color: #8e8e8e !important;
+  --og-searchform-focused-color: #d6d6d6 !important;
+  --og-searchform-focused-placeholder-color: #8e8e8e !important;
+  --og-search-form-svg-color: #8e8e8e !important;
+  --og-svg-color: #8e8e8e !important;
+
+  /* Scrollbar tokens */
+  --fixedpane-scrollbar-thumb-bg-color: rgba(255, 255, 255, 0.16) !important;
+  --fixedpane-scrollbar-thumb-hover-bg-color: rgba(255, 255, 255, 0.32) !important;
+  --fixedpane-scrollbar-hover-bg-color: rgba(255, 255, 255, 0.04) !important;
+  --fixedpane-main-scrollbar-hover-bg-color: rgba(255, 255, 255, 0.06) !important;
+
+  /* Gmail workspace / PKW tokens */
+  --pkw-background: #000000 !important;
+  --pkw-surface-container: #080808 !important;
+  --pkw-surface-container-high: #0a0a0a !important;
+  --pkw-on-surface: #d0d0d0 !important;
+  --pkw-on-surface-variant: #8e8e8e !important;
+  --pkw-outline: #2e2e2e !important;
+  --pkw-outline-variant: #1c1c1c !important;
+  --pkw-primary: #6a9fd4 !important;
+
+  /* Thread list action tokens */
+  --tl-action-button-container-color: #0a0a0a !important;
+  --tl-action-text-annotation-color: #d0d0d0 !important;
+
+  /* Gmail sidekick, banners, callouts, chips, and link previews */
+  --ae-sidekick-container-color: #060606 !important;
+  --ae-banner-container-color: #080808 !important;
+  --ae-callout-container-color: #080808 !important;
+  --ae-chip-container-color: #0a0a0a !important;
+  --ae-link-preview-container-color: #0a0a0a !important;
+
+  /* Menus, tooltips, and empty-state buttons */
+  --gm3-menu-container-color: #0a0a0a !important;
+  --gm3-menu-surface-container-color: #0a0a0a !important;
+  --gm3-tooltip-plain-container-color: #0c0c0c !important;
+  --gm3-tooltip-rich-container-color: #0a0a0a !important;
+  --empty-state-btn-bg: #0c2636 !important;
+  --empty-state-btn-label-color: #a8cfe3 !important;
+}
+
+/* Pure black base canvas */
+html,
+body,
+body > div,
+[role="main"] {
+  background-color: var(--oled-bg) !important;
+  color: var(--oled-text);
+}
+
+/* Static UI chrome — dimmed to reduce uneven OLED wear */
+#gb,
+header[role="banner"],
+[role="navigation"],
+[role="complementary"] {
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+}
+
+#gb:hover,
+#gb:focus-within,
+header[role="banner"]:hover,
+header[role="banner"]:focus-within,
+[role="navigation"]:hover,
+[role="navigation"]:focus-within,
+[role="complementary"]:hover,
+[role="complementary"]:focus-within {
+  opacity: 1;
+}
+
+/* Top bar, navigation rail, and side panels */
+#gb,
+header[role="banner"] {
+  background-color: var(--oled-bg) !important;
+  border-bottom: 1px solid var(--oled-border) !important;
+  box-shadow: none !important;
+}
+
+[role="navigation"] {
+  background-color: var(--oled-bg) !important;
+  border-right: 1px solid var(--oled-border) !important;
+}
+
+[role="complementary"] {
+  background-color: var(--oled-surface-1) !important;
+  border-left: 1px solid var(--oled-border) !important;
+}
+
+/* Search bar */
+form[role="search"] {
+  background-color: var(--oled-surface-2) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+form[role="search"]:focus-within {
+  background-color: var(--oled-surface-hover) !important;
+  border-color: var(--oled-border-strong) !important;
+  box-shadow: none !important;
+}
+
+form[role="search"] input {
+  background-color: transparent !important;
+  color: var(--oled-text-bright) !important;
+}
+
+form[role="search"] input::placeholder {
+  color: var(--oled-text-muted) !important;
+}
+
+/* Elevated surfaces: compose windows, dialogs, menus, listboxes */
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--oled-surface-3) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+[role="dialog"] [role="toolbar"] {
+  background-color: var(--oled-surface-2) !important;
+  border-color: var(--oled-border) !important;
+}
+
+[role="menuitem"]:hover,
+[role="option"]:hover,
+[role="menuitem"][aria-selected="true"],
+[role="option"][aria-selected="true"] {
+  background-color: var(--oled-surface-hover) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+/* Inbox list / grid separation */
+[role="grid"],
+[role="table"] {
+  background-color: var(--oled-bg) !important;
+  color: var(--oled-text);
+}
+
+[role="row"] {
+  border-bottom: 1px solid var(--oled-border) !important;
+  box-shadow: none !important;
+}
+
+[role="row"]:hover {
+  background-color: var(--oled-surface-1) !important;
+  box-shadow: none !important;
+}
+
+[role="row"][aria-selected="true"] {
+  background-color: var(--oled-primary-container) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+/* Toolbars and category tab bars */
+[role="toolbar"],
+[role="tablist"] {
+  background-color: var(--oled-bg) !important;
+  border-color: var(--oled-border) !important;
+  box-shadow: none !important;
+}
+
+[role="tab"] {
+  color: var(--oled-text-muted) !important;
+}
+
+[role="tab"][aria-selected="true"] {
+  color: var(--oled-primary) !important;
+  border-bottom-color: var(--oled-primary) !important;
+}
+
+/* Keep links readable in chrome/lists without overriding rich HTML email inline styles */
+[role="navigation"] a,
+[role="grid"] a {
+  color: var(--oled-primary);
+}
