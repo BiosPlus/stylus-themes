@@ -1,0 +1,466 @@
+/* Old Reddit (with RES nightmode support) — OLED true-black theme */
+
+:root {
+  color-scheme: dark;
+  --oled-bg: #000000;
+  --oled-surface-1: #060606;
+  --oled-surface-2: #080808;
+  --oled-surface-3: #0a0a0a;
+  --oled-surface-hover: #0c0c0c;
+  --oled-border: #1c1c1c;
+  --oled-border-strong: #2c2c2c;
+  --oled-text: #d0d0d0;
+  --oled-text-bright: #d6d6d6;
+  --oled-text-muted: #8a8a8a;
+  --oled-text-visited: #6e6e6e;
+  --oled-accent: #6c99c4;
+  --oled-accent-hover: #8cb3d9;
+  --oled-op-bg: #1e3a5c;
+  --oled-mod-bg: #1c4424;
+  --oled-admin-bg: #5c2222;
+  --oled-warn: #a65c3a;
+}
+
+/* Pure black base canvas (overrides RES nightmode rgb(38, 38, 38)) */
+html,
+html.res-nightmode,
+body,
+body.res-nightmode,
+.res-nightmode body,
+div[role="main"],
+.res-nightmode div[role="main"],
+.content,
+.res-nightmode .content,
+.side,
+.res-nightmode .side,
+.sitetable,
+.res-nightmode .sitetable,
+.nestedlisting,
+.res-nightmode .nestedlisting,
+.commentarea,
+.res-nightmode .commentarea,
+.linklisting,
+.res-nightmode .linklisting,
+.searchpane,
+.res-nightmode .searchpane,
+.footer-parent,
+.res-nightmode .footer-parent,
+.footer,
+.res-nightmode .footer {
+  background-color: var(--oled-bg) !important;
+  color: var(--oled-text) !important;
+}
+
+/* Static UI chrome — dimmed slightly to reduce uneven OLED wear */
+#header[role="banner"],
+#sr-header-area,
+.side {
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+}
+
+#header[role="banner"]:hover,
+#header[role="banner"]:focus-within,
+#sr-header-area:hover,
+#sr-header-area:focus-within,
+.side:hover,
+.side:focus-within {
+  opacity: 1;
+}
+
+/* Header banner (overrides RES nightmode rgb(105, 105, 105)) */
+#header[role="banner"],
+.res-nightmode #header[role="banner"],
+#header,
+.res-nightmode #header,
+#header-bottom-left,
+.res-nightmode #header-bottom-left {
+  background-color: var(--oled-surface-2) !important;
+  border-bottom: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+/* Subreddit shortcut bar & RES controls (overrides bright rgb(204, 204, 204)) */
+#sr-header-area,
+.res-nightmode #sr-header-area,
+#sr-header-area .drop-choices,
+.res-nightmode #sr-header-area .drop-choices,
+#RESShortcutsEditContainer,
+.res-nightmode #RESShortcutsEditContainer,
+#RESShortcutsSort,
+.res-nightmode #RESShortcutsSort,
+#RESShortcutsLeft,
+.res-nightmode #RESShortcutsLeft,
+#RESShortcutsRight,
+.res-nightmode #RESShortcutsRight,
+#RESShortcutsAdd,
+.res-nightmode #RESShortcutsAdd,
+#RESShortcutsViewport,
+.res-nightmode #RESShortcutsViewport,
+#RESShortcuts,
+.res-nightmode #RESShortcuts {
+  background-color: var(--oled-surface-1) !important;
+  border-color: var(--oled-border) !important;
+  color: var(--oled-text-muted) !important;
+}
+
+#sr-header-area {
+  border-bottom: 1px solid var(--oled-border) !important;
+}
+
+#sr-header-area a,
+.res-nightmode #sr-header-area a,
+#RESShortcuts a,
+.res-nightmode #RESShortcuts a {
+  color: var(--oled-text-muted) !important;
+}
+
+#sr-header-area a:hover,
+.res-nightmode #sr-header-area a:hover,
+#RESShortcuts a:hover,
+.res-nightmode #RESShortcuts a:hover {
+  color: var(--oled-text-bright) !important;
+}
+
+/* User bar (overrides rgb(51, 51, 51)) */
+#header-bottom-right,
+.res-nightmode #header-bottom-right {
+  background-color: var(--oled-surface-3) !important;
+  border-top: 1px solid var(--oled-border) !important;
+  border-left: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+#header-bottom-right a,
+.res-nightmode #header-bottom-right a {
+  color: var(--oled-text) !important;
+}
+
+/* Navigation tabs */
+.tabmenu,
+.res-nightmode .tabmenu {
+  background-color: transparent !important;
+}
+
+.tabmenu li a,
+.res-nightmode .tabmenu li a {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+  border-bottom: none !important;
+  color: var(--oled-text-muted) !important;
+}
+
+.tabmenu li a:hover,
+.res-nightmode .tabmenu li a:hover {
+  background-color: var(--oled-surface-hover) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+.tabmenu li.selected a,
+.res-nightmode .tabmenu li.selected a {
+  background-color: var(--oled-bg) !important;
+  border-color: var(--oled-border-strong) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+/* Posts & links */
+.link,
+[data-type="link"],
+.res-nightmode .link,
+.res-nightmode [data-type="link"] {
+  background-color: var(--oled-bg) !important;
+  border-bottom: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+.link.last-clicked,
+.res-nightmode .link.last-clicked {
+  border: 1px dashed var(--oled-border-strong) !important;
+}
+
+.title,
+a.title,
+.res-nightmode a.title,
+.link .title,
+.res-nightmode .link .title {
+  color: var(--oled-text-bright) !important;
+}
+
+a.title:visited,
+.res-nightmode a.title:visited,
+.link .title:visited,
+.res-nightmode .link .title:visited {
+  color: var(--oled-text-visited) !important;
+}
+
+a,
+.res-nightmode a {
+  color: var(--oled-accent) !important;
+}
+
+a:visited,
+.res-nightmode a:visited {
+  color: var(--oled-text-visited) !important;
+}
+
+a:hover,
+.res-nightmode a:hover {
+  color: var(--oled-accent-hover) !important;
+}
+
+/* Muted metadata, domains, ranks, action buttons */
+.tagline,
+.tagline a,
+.res-nightmode .tagline,
+.domain,
+.domain a,
+.res-nightmode .domain,
+.res-nightmode .domain a,
+.rank,
+.res-nightmode .rank,
+.score,
+.res-nightmode .score,
+.entry .buttons li a,
+.res-nightmode .entry .buttons li a,
+.nextprev,
+.res-nightmode .nextprev {
+  color: var(--oled-text-muted) !important;
+}
+
+/* Nested RES comment boxes (alternating subtle #060606 / #0a0a0a) */
+.comment,
+[data-type="comment"],
+.res-nightmode .comment,
+.res-nightmode [data-type="comment"],
+.res-nightmode .res-commentBoxes .comment,
+.res-commentBoxes .comment {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+.res-commentBoxes .comment .comment,
+.res-nightmode .res-commentBoxes .comment .comment,
+.res-commentBoxes .comment .comment .comment .comment,
+.res-nightmode .res-commentBoxes .comment .comment .comment .comment,
+.res-commentBoxes .comment .comment .comment .comment .comment .comment,
+.res-nightmode .res-commentBoxes .comment .comment .comment .comment .comment .comment {
+  background-color: var(--oled-surface-3) !important;
+  border-color: var(--oled-border) !important;
+}
+
+.res-commentBoxes .comment .comment .comment,
+.res-nightmode .res-commentBoxes .comment .comment .comment,
+.res-commentBoxes .comment .comment .comment .comment .comment,
+.res-nightmode .res-commentBoxes .comment .comment .comment .comment .comment {
+  background-color: var(--oled-surface-1) !important;
+  border-color: var(--oled-border) !important;
+}
+
+.comment.collapsed,
+.res-nightmode .comment.collapsed {
+  background-color: var(--oled-bg) !important;
+}
+
+/* Markdown body, code blocks, quotes, tables */
+.md,
+.usertext-body,
+.usertext-body .md,
+.res-nightmode .md,
+.res-nightmode .usertext-body,
+.res-nightmode .usertext-body .md {
+  background-color: transparent !important;
+  color: var(--oled-text) !important;
+}
+
+.link .usertext-body .md,
+.res-nightmode .link .usertext-body .md {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+.md pre,
+.md code,
+.res-nightmode .md pre,
+.res-nightmode .md code {
+  background-color: var(--oled-surface-3) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+.md blockquote,
+.res-nightmode .md blockquote {
+  background-color: var(--oled-surface-1) !important;
+  border-left: 2px solid var(--oled-border-strong) !important;
+  color: var(--oled-text-muted) !important;
+}
+
+.md table,
+.md th,
+.md td,
+.res-nightmode .md table,
+.res-nightmode .md th,
+.res-nightmode .md td {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+.md hr,
+hr,
+.res-nightmode hr {
+  background-color: var(--oled-border) !important;
+  border-color: var(--oled-border) !important;
+  color: var(--oled-border) !important;
+}
+
+/* Sidebar sections, info boxes, submit buttons */
+.side .spacer,
+.sidebox .spacer,
+.titlebox,
+.linkinfo,
+.infobar,
+.res-nightmode .titlebox,
+.res-nightmode .linkinfo,
+.res-nightmode .infobar,
+.res-nightmode .sidebox .spacer {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+.morelink,
+.morelink a,
+.res-nightmode .morelink,
+.res-nightmode .morelink a {
+  background: var(--oled-surface-3) !important;
+  background-image: none !important;
+  border: 1px solid var(--oled-border-strong) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+.morelink .nub,
+.res-nightmode .morelink .nub {
+  display: none !important;
+}
+
+/* Inputs, textareas, selects, buttons */
+input,
+textarea,
+select,
+button,
+#shortlink-text,
+.res-nightmode input,
+.res-nightmode textarea,
+.res-nightmode select,
+.res-nightmode button,
+.res-nightmode #shortlink-text,
+textarea[data-event-action="comment"] {
+  background-color: var(--oled-surface-2) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.res-nightmode input:focus,
+.res-nightmode textarea:focus,
+.res-nightmode select:focus {
+  background-color: var(--oled-surface-hover) !important;
+  border-color: var(--oled-accent) !important;
+  outline: none !important;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.res-nightmode button:hover,
+.res-nightmode input[type="submit"]:hover {
+  background-color: var(--oled-surface-hover) !important;
+  border-color: var(--oled-border-strong) !important;
+  color: var(--oled-text-bright) !important;
+}
+
+/* RES popups, toggles, dropdowns */
+#REScommentSubToggle,
+.res-nightmode #REScommentSubToggle,
+.RESDialogSmall,
+.res-nightmode .RESDialogSmall,
+.RESDropdownList,
+.res-nightmode .RESDropdownList,
+.guider,
+.res-nightmode .guider,
+.drop-choices,
+.res-nightmode .drop-choices,
+.dropdown.lightdrop .drop-choices,
+.res-nightmode .dropdown.lightdrop .drop-choices,
+.markdownEditor-wrapper,
+.res-nightmode .markdownEditor-wrapper,
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--oled-surface-3) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+/* Desaturated user tags, OP / mod / admin badges, and flairs */
+.flair,
+.linkflairlabel,
+.res-nightmode .flair,
+.res-nightmode .linkflairlabel {
+  background-color: var(--oled-surface-hover) !important;
+  border: 1px solid var(--oled-border-strong) !important;
+  color: var(--oled-text) !important;
+}
+
+.tagline .submitter,
+.res-nightmode .tagline .submitter,
+.submitter {
+  background-color: var(--oled-op-bg) !important;
+  color: var(--oled-text-bright) !important;
+  border-radius: 2px;
+  padding: 0 3px;
+}
+
+.tagline .moderator,
+.res-nightmode .tagline .moderator,
+.moderator {
+  background-color: var(--oled-mod-bg) !important;
+  color: var(--oled-text-bright) !important;
+  border-radius: 2px;
+  padding: 0 3px;
+}
+
+.tagline .admin,
+.res-nightmode .tagline .admin,
+.admin {
+  background-color: var(--oled-admin-bg) !important;
+  color: var(--oled-text-bright) !important;
+  border-radius: 2px;
+  padding: 0 3px;
+}
+
+.nsfw-stamp,
+.spoiler-stamp,
+.res-nightmode .nsfw-stamp,
+.res-nightmode .spoiler-stamp {
+  background-color: transparent !important;
+  border: 1px solid var(--oled-warn) !important;
+  color: var(--oled-warn) !important;
+}
+
+/* Keep thumbnails, images, videos, expando media, and brand SVGs untouched */
+.thumbnail img,
+.expando img,
+.expando video,
+img,
+video,
+canvas,
+picture {
+  filter: none !important;
+}

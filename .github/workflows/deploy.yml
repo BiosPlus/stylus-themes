@@ -25,18 +25,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build OLED UserCSS bundle
+      - name: Build OLED UserCSS themes
         run: ./scripts/build.sh
 
       - name: Generate landing page
         run: |
           set -euo pipefail
-          VERSION="$(sed -nE 's/^@version[[:space:]]+(.+)$/\1/p' dist/oled.user.css | head -n 1)"
+          FIRST_USERCSS="$(find dist -maxdepth 1 -type f -name '*.user.css' | LC_ALL=C sort | head -n 1)"
+          VERSION="$(sed -nE 's/^@version[[:space:]]+(.+)$/\1/p' "$FIRST_USERCSS" | head -n 1)"
 
-          DOMAIN_ITEMS=""
+          SITE_ROWS=""
           while IFS= read -r file; do
             domain="$(basename "$file" .css)"
-            DOMAIN_ITEMS="${DOMAIN_ITEMS}      <li><code>${domain}</code></li>"$'\n'
+            SITE_ROWS="${SITE_ROWS}      <li>"$'\n'
+            SITE_ROWS="${SITE_ROWS}        <span class=\"domain\"><code>${domain}</code></span>"$'\n'
+            SITE_ROWS="${SITE_ROWS}        <a class=\"badge\" href=\"./${domain}.user.css\" title=\"Install OLED: ${domain} in Stylus\">"$'\n'
+            SITE_ROWS="${SITE_ROWS}          <span class=\"badge-label\">Stylus</span><span class=\"badge-action\">Install</span>"$'\n'
+            SITE_ROWS="${SITE_ROWS}        </a>"$'\n'
+            SITE_ROWS="${SITE_ROWS}      </li>"$'\n'
           done < <(find sites -maxdepth 1 -type f -name '*.css' | LC_ALL=C sort)
 
           cat > dist/index.html <<EOF
@@ -56,36 +62,17 @@ jobs:
                 font: 15px/1.6 system-ui, -apple-system, sans-serif;
               }
               main {
-                max-width: 640px;
+                max-width: 680px;
                 margin: 0 auto;
               }
               h1 {
-                margin: 0 0 0.5rem;
+                margin: 0 0 0.4rem;
                 font-size: 1.6rem;
                 color: #d6d6d6;
               }
               p, .meta {
+                margin: 0 0 0.75rem;
                 color: #8a8a8a;
-              }
-              .actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 0.75rem;
-                margin: 1.5rem 0 2rem;
-              }
-              .btn {
-                display: inline-block;
-                padding: 0.65rem 1rem;
-                background: #0a0a0a;
-                color: #d6d6d6;
-                border: 1px solid #1c1c1c;
-                border-radius: 6px;
-                text-decoration: none;
-                font-weight: 500;
-              }
-              .btn:hover {
-                background: #121212;
-                border-color: #333333;
               }
               h2 {
                 font-size: 1rem;
@@ -101,7 +88,11 @@ jobs:
                 background: #060606;
               }
               li {
-                padding: 0.55rem 0.9rem;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 1rem;
+                padding: 0.65rem 0.9rem;
                 border-bottom: 1px solid #1c1c1c;
               }
               li:last-child {
@@ -110,22 +101,61 @@ jobs:
               code {
                 font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
                 font-size: 0.92em;
-                color: #cccccc;
+                color: #d0d0d0;
+              }
+              .badge {
+                display: inline-flex;
+                align-items: center;
+                border-radius: 4px;
+                overflow: hidden;
+                border: 1px solid #262626;
+                text-decoration: none;
+                font-size: 0.8rem;
+                line-height: 1;
+                white-space: nowrap;
+              }
+              .badge-label {
+                padding: 0.4rem 0.55rem;
+                background: #0e0e0e;
+                color: #9a9a9a;
+              }
+              .badge-action {
+                padding: 0.4rem 0.65rem;
+                background: #16324f;
+                color: #d6d6d6;
+                font-weight: 600;
+              }
+              .badge:hover .badge-action {
+                background: #1f466e;
+                color: #e6e6e6;
+              }
+              .footer {
+                margin-top: 2rem;
+                padding-top: 1rem;
+                border-top: 1px solid #1c1c1c;
+                font-size: 0.88rem;
+                color: #808080;
+              }
+              .footer a {
+                color: #8cb3d9;
+                text-decoration: none;
+              }
+              .footer a:hover {
+                text-decoration: underline;
               }
             </style>
           </head>
           <body>
             <main>
               <h1>OLED Themes</h1>
-              <p>True-black Stylus UserCSS bundle tuned for OLED displays and reduced static pixel wear.</p>
+              <p>Per-site true-black Stylus UserCSS themes tuned for OLED displays and reduced static pixel wear.</p>
               <p class="meta">Version: <code>${VERSION}</code></p>
-              <div class="actions">
-                <a class="btn" href="./oled.user.css">Install in Stylus (oled.user.css)</a>
-                <a class="btn" href="./userContent.css">Firefox userContent.css</a>
-              </div>
-              <h2>Included Domains</h2>
+              <h2>Available Themes</h2>
               <ul>
-          ${DOMAIN_ITEMS}    </ul>
+          ${SITE_ROWS}    </ul>
+              <div class="footer">
+                Firefox native fallback (all sites combined): <a href="./userContent.css"><code>userContent.css</code></a>
+              </div>
             </main>
           </body>
           </html>

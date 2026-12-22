@@ -10,7 +10,11 @@ PORT="${PORT:-8080}"
 
 echo ""
 echo "Serving dist/ at http://127.0.0.1:${PORT}"
-echo "Stylus live-reload URL: http://127.0.0.1:${PORT}/oled.user.css"
+echo "Stylus live-reload URLs:"
+for f in "$DIST_DIR"/*.user.css; do
+  [[ -e "$f" ]] || continue
+  echo "  - http://127.0.0.1:${PORT}/$(basename "$f")"
+done
 echo ""
 
 if command -v caddy >/dev/null 2>&1; then

@@ -5,7 +5,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 SITES_DIR="$ROOT_DIR/sites"
 DIST_DIR="$ROOT_DIR/dist"
-USERCSS_OUT="$DIST_DIR/oled.user.css"
 USERCONTENT_OUT="$DIST_DIR/userContent.css"
 
 # Resolve GitHub owner/repo from CI env, explicit env vars, or defaults
@@ -20,6 +19,7 @@ fi
 VERSION="$(date -u +%Y.%m.%d.%H%M)"
 
 mkdir -p "$DIST_DIR"
+rm -f "$DIST_DIR"/*.user.css "$USERCONTENT_OUT"
 
 # Collect site stylesheets in deterministic lexicographical order
 shopt -s nullglob
@@ -32,24 +32,10 @@ if [[ ${#SITE_FILES[@]} -eq 0 ]]; then
   exit 1
 fi
 
-# Sort deterministically under LC_ALL=C
 IFS=$'\n' read -r -d '' -a SORTED_FILES < <(
   printf '%s\n' "${SITE_FILES[@]}" | LC_ALL=C sort && printf '\0'
 ) || true
 
-# Write Stylus UserCSS header
-cat > "$USERCSS_OUT" <<EOF
-/* ==UserStyle==
-@name         OLED Themes
-@namespace    github.com/${GITHUB_USER}/${REPO_NAME}
-@version      ${VERSION}
-@description  OLED-friendly true-black themes with anti-burn-in tuning
-@updateURL    https://${GITHUB_USER}.github.io/${REPO_NAME}/oled.user.css
-@preprocessor default
-==/UserStyle== */
-EOF
-
-# Start headerless Firefox userContent.css
 : > "$USERCONTENT_OUT"
 
 COMPILED_SITES=()
@@ -57,18 +43,19 @@ COMPILED_SITES=()
 for file in "${SORTED_FILES[@]}"; do
   filename="$(basename "$file")"
   domain="${filename%.css}"
+  site_out="$DIST_DIR/${domain}.user.css"
 
   # Safety check 1: disallow @import
   if grep -Eiq '@import([[:space:]]|\(|"|'\'')' "$file"; then
     echo "Build failed: $filename contains disallowed @import rule." >&2
-    rm -f "$USERCSS_OUT" "$USERCONTENT_OUT"
+    rm -f "$DIST_DIR"/*.user.css "$USERCONTENT_OUT"
     exit 1
   fi
 
   # Safety check 2: disallow external http(s):// URLs inside url(...)
   if grep -Eiq 'url[[:space:]]*\([[:space:]]*["'\'']?[[:space:]]*https?://' "$file"; then
     echo "Build failed: $filename contains external http(s):// reference inside url()." >&2
-    rm -f "$USERCSS_OUT" "$USERCONTENT_OUT"
+    rm -f "$DIST_DIR"/*.user.css "$USERCONTENT_OUT"
     exit 1
   fi
 
@@ -78,7 +65,6 @@ for file in "${SORTED_FILES[@]}"; do
   skip_first_line=0
 
   if [[ "$first_line" =~ ^[[:space:]]*/\*[[:space:]]*@document[[:space:]]+(.+)[[:space:]]*\*/[[:space:]]*$ ]]; then
-    # Trim trailing whitespace from captured expression
     document_expr="${BASH_REMATCH[1]}"
     document_expr="$(printf '%s' "$document_expr" | sed -E 's/[[:space:]]+$//')"
     skip_first_line=1
@@ -86,7 +72,19 @@ for file in "${SORTED_FILES[@]}"; do
     document_expr="domain(\"${domain}\")"
   fi
 
-  # Build wrapped @-moz-document block
+  # Write standalone Stylus UserCSS header for this site
+  cat > "$site_out" <<EOF
+/* ==UserStyle==
+@name         OLED: ${domain}
+@namespace    github.com/${GITHUB_USER}/${REPO_NAME}/${domain}
+@version      ${VERSION}
+@description  OLED-friendly true-black theme for ${domain}
+@updateURL    https://${GITHUB_USER}.github.io/${REPO_NAME}/${domain}.user.css
+@preprocessor default
+==/UserStyle== */
+EOF
+
+  # Build wrapped @-moz-document block and emit to both site .user.css and Firefox userContent.css
   {
     printf '\n/* Source: sites/%s */\n' "$filename"
     printf '@-moz-document %s {\n' "$document_expr"
@@ -96,7 +94,7 @@ for file in "${SORTED_FILES[@]}"; do
       tr -d '\r' < "$file" | sed -E 's/^(.+)$/  \1/'
     fi
     printf '}\n'
-  } | tee -a "$USERCSS_OUT" >> "$USERCONTENT_OUT"
+  } | tee -a "$site_out" >> "$USERCONTENT_OUT"
 
   COMPILED_SITES+=("$domain")
 done
@@ -111,8 +109,7 @@ fi
 echo "Built OLED Themes v${VERSION}"
 echo "Compiled ${#COMPILED_SITES[@]} site(s):"
 for site in "${COMPILED_SITES[@]}"; do
-  echo "  - ${site}"
+  echo "  - dist/${site}.user.css"
 done
-echo "Outputs:"
-echo "  - dist/oled.user.css"
+echo "Firefox fallback:"
 echo "  - dist/userContent.css"

@@ -1,0 +1,282 @@
+/* YouTube — OLED true-black theme */
+
+:root,
+html,
+[dark],
+html[dark],
+[darker-dark-theme] [dark],
+html[darker-dark-theme][dark],
+[color-version="v2_0"] [dark],
+html[color-version="v2_0"][dark] {
+  color-scheme: dark;
+
+  /* Theme palette */
+  --oled-bg: #000000;
+  --oled-surface-1: #060606;
+  --oled-surface-2: #080808;
+  --oled-surface-3: #0a0a0a;
+  --oled-surface-hover: #0c0c0c;
+  --oled-border: #1c1c1c;
+  --oled-text: #d0d0d0;
+  --oled-text-bright: #d6d6d6;
+  --oled-text-muted: #8f8f8f;
+  --oled-text-disabled: #666666;
+  --oled-red: #b8293d;
+  --oled-red-indicator: #a82838;
+  --oled-red-contrast: #b84b5c;
+  --oled-accent: #4f8fc9;
+  --oled-accent-hover: #6aa3d6;
+
+  /* Baseline surface & background tokens */
+  --yt-sys-color-baseline--base-background: #000000;
+  --yt-sys-color-baseline--static-black: #000000;
+  --yt-sys-color-baseline--surface-container: #060606;
+  --yt-sys-color-baseline--raised-background: #080808;
+  --yt-sys-color-baseline--menu-background: #0a0a0a;
+  --yt-sys-color-baseline--outline-opaque: #1c1c1c;
+  --yt-sys-color-baseline--outline: rgba(255, 255, 255, 0.11);
+  --yt-sys-color-baseline--tonal-wash: rgba(255, 255, 255, 0.03);
+  --yt-sys-color-baseline--tonal-rim: rgba(255, 255, 255, 0.07);
+  --yt-sys-color-baseline--tonal-background: rgba(255, 255, 255, 0.06);
+  --yt-sys-color-baseline--additive-background: rgba(255, 255, 255, 0.06);
+  --yt-sys-color-baseline--button-chip-background-hover: rgba(255, 255, 255, 0.12);
+  --yt-sys-color-baseline--themed-overlay-background: rgba(0, 0, 0, 0.92);
+  --yt-sys-color-baseline--solid-background: #c8c8c8;
+  --yt-sys-color-baseline--inverted-background: #cccccc;
+  --yt-sys-color-baseline--inverted-background-hover: #d6d6d6;
+
+  /* Frosted glass & scrim gradients */
+  --yt-sys-color-baseline--frosted-glass-mobile: rgba(0, 0, 0, 0.92);
+  --yt-sys-color-baseline--frosted-glass-desktop: rgba(0, 0, 0, 0.94);
+  --yt-sys-color-baseline--frost-container-heavy: rgba(0, 0, 0, 0.94);
+  --yt-sys-color-baseline--frost-container-semi-heavy: rgba(0, 0, 0, 0.9);
+  --yt-sys-color-baseline--frost-container-medium: rgba(0, 0, 0, 0.85);
+  --yt-sys-color-baseline--frost-container-light: rgba(0, 0, 0, 0.72);
+  --yt-sys-color-baseline--scrim-background-gradient-5: #000000;
+  --yt-sys-color-baseline--scrim-background-gradient-4: rgba(0, 0, 0, 0.9);
+  --yt-sys-color-baseline--scrim-background-gradient-3: rgba(0, 0, 0, 0.6);
+  --yt-sys-color-baseline--scrim-background-gradient-2: rgba(0, 0, 0, 0.3);
+  --yt-sys-color-baseline--scrim-background-gradient-1: rgba(0, 0, 0, 0);
+
+  /* Text & icon tokens */
+  --yt-sys-color-baseline--text-primary: #d0d0d0;
+  --yt-sys-color-baseline--text-secondary: #8f8f8f;
+  --yt-sys-color-baseline--text-disabled: #666666;
+  --yt-sys-color-baseline--text-primary-inverse: #000000;
+  --yt-sys-color-baseline--wordmark-text: #d0d0d0;
+
+  /* Desaturated static brand/accent indicators */
+  --yt-sys-color-baseline--static-brand-red: #b8293d;
+  --yt-sys-color-baseline--red-indicator: #a82838;
+  --yt-sys-color-baseline--brand-red-contrast: #b84b5c;
+  --yt-sys-color-baseline--call-to-action: #4f8fc9;
+  --yt-sys-color-baseline--call-to-action-hover: #6aa3d6;
+
+  /* Deprecated general & grayscale tokens still read by legacy polymer elements */
+  --yt-deprecated-general-background-a: #000000;
+  --yt-deprecated-general-background-b: #000000;
+  --yt-deprecated-general-background-c: #000000;
+  --yt-deprecated-overlay-icon-active-other: #d0d0d0;
+  --yt-deprecated-black-1: #0c0c0c;
+  --yt-deprecated-black-2: #0a0a0a;
+  --yt-deprecated-black-3: #060606;
+  --yt-deprecated-black-4: #000000;
+  --yt-deprecated-black-pure: #000000;
+  --yt-deprecated-white-1: #d0d0d0;
+  --yt-deprecated-white-2: #c8c8c8;
+  --yt-deprecated-white-3: #c0c0c0;
+
+  /* Searchbox tokens */
+  --ytd-searchbox-background: #080808;
+  --ytd-searchbox-text-color: #d0d0d0;
+  --ytd-searchbox-border-color: #1c1c1c;
+  --ytd-searchbox-legacy-border-color: #1c1c1c;
+  --ytd-searchbox-legacy-button-color: #0c0c0c;
+  --ytd-searchbox-legacy-button-border-color: #1c1c1c;
+  --ytd-searchbox-legacy-button-icon-color: #b0b0b0;
+
+  /* Live chat tokens */
+  --yt-live-chat-background-color: #000000;
+  --yt-live-chat-header-background-color: #060606;
+  --yt-live-chat-action-panel-background-color: #060606;
+  --yt-live-chat-action-panel-renderer-fallback-background-color: #0a0a0a;
+  --yt-live-chat-dialog-background-color: #0c0c0c;
+  --yt-live-chat-ticker-arrow-background: #060606;
+  --yt-live-chat-ninja-message-background-color: #000000;
+  --yt-live-chat-primary-text-color: #d0d0d0;
+  --yt-live-chat-secondary-text-color: #8f8f8f;
+  --yt-live-chat-tertiary-text-color: #707070;
+
+  /* Paper & legacy dark theme tokens */
+  --paper-menu-color: #d0d0d0;
+  --paper-menu-background-color: #0a0a0a;
+  --paper-listbox-color: #d0d0d0;
+  --paper-listbox-background-color: #0a0a0a;
+  --paper-dialog-background-color: #0a0a0a;
+  --dark-theme-background-color: #000000;
+  --dark-theme-text-color: #d0d0d0;
+  --dark-theme-secondary-color: #909090;
+  --dark-theme-divider-color: #1c1c1c;
+}
+
+/* Pure black base canvas */
+html,
+body,
+ytd-app,
+ytd-page-manager,
+ytd-browse,
+ytd-watch-flexy,
+ytd-watch-grid,
+ytd-search,
+ytd-two-column-browse-results-renderer,
+#content,
+#page-manager,
+#columns,
+#primary,
+#secondary,
+#skip-navigation {
+  background-color: var(--oled-bg) !important;
+  color: var(--oled-text);
+}
+
+/* Frosted glass sticky backdrop */
+#frosted-glass {
+  background-color: rgba(0, 0, 0, 0.94) !important;
+  border-bottom: 1px solid var(--oled-border) !important;
+  backdrop-filter: none !important;
+}
+
+/* Static UI chrome — dimmed to reduce uneven OLED wear */
+ytd-masthead,
+ytd-guide-renderer,
+ytd-mini-guide-renderer,
+ytd-feed-filter-chip-bar-renderer {
+  opacity: 0.72;
+  transition: opacity 0.18s ease;
+}
+
+ytd-masthead:hover,
+ytd-masthead:focus-within,
+ytd-guide-renderer:hover,
+ytd-guide-renderer:focus-within,
+ytd-mini-guide-renderer:hover,
+ytd-mini-guide-renderer:focus-within,
+ytd-feed-filter-chip-bar-renderer:hover,
+ytd-feed-filter-chip-bar-renderer:focus-within {
+  opacity: 1;
+}
+
+/* Masthead, sidebars, and chip bar surfaces */
+ytd-masthead,
+ytd-masthead #background,
+ytd-masthead #container {
+  background-color: var(--oled-bg) !important;
+}
+
+ytd-masthead {
+  border-bottom: 1px solid var(--oled-border) !important;
+}
+
+ytd-guide-renderer,
+ytd-mini-guide-renderer,
+ytd-mini-guide-entry-renderer,
+tp-yt-app-drawer #contentContainer {
+  background-color: var(--oled-bg) !important;
+}
+
+ytd-mini-guide-renderer,
+tp-yt-app-drawer #contentContainer {
+  border-right: 1px solid var(--oled-border) !important;
+}
+
+ytd-guide-section-renderer {
+  border-bottom: 1px solid var(--oled-border) !important;
+}
+
+ytd-feed-filter-chip-bar-renderer,
+ytd-feed-filter-chip-bar-renderer #chips-wrapper,
+ytd-feed-filter-chip-bar-renderer #left-arrow,
+ytd-feed-filter-chip-bar-renderer #right-arrow {
+  background-color: var(--oled-bg) !important;
+}
+
+yt-chip-cloud-chip-renderer {
+  background-color: var(--oled-surface-2) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+yt-chip-cloud-chip-renderer:hover {
+  background-color: var(--oled-surface-hover) !important;
+}
+
+yt-chip-cloud-chip-renderer[selected] {
+  background-color: #161616 !important;
+  border-color: #2e2e2e !important;
+  color: var(--oled-text-bright) !important;
+}
+
+/* Searchbox */
+ytd-searchbox #container,
+yt-searchbox,
+yt-searchbox [role="search"],
+form[role="search"] {
+  background-color: var(--oled-surface-2) !important;
+  border-color: var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+ytd-searchbox input,
+yt-searchbox input {
+  color: var(--oled-text) !important;
+}
+
+ytd-searchbox #search-icon-legacy,
+yt-searchbox button[aria-label="Search"] {
+  background-color: var(--oled-surface-3) !important;
+  border-color: var(--oled-border) !important;
+  color: var(--oled-text) !important;
+}
+
+/* Elevated surfaces: menus, dropdowns, dialogs, suggestions */
+tp-yt-paper-dialog,
+tp-yt-paper-listbox,
+tp-yt-iron-dropdown,
+ytd-multi-page-menu-renderer,
+ytd-popup-container tp-yt-paper-dialog,
+[role="dialog"],
+[role="menu"],
+[role="listbox"] {
+  background-color: var(--oled-surface-3) !important;
+  border: 1px solid var(--oled-border) !important;
+  color: var(--oled-text) !important;
+  box-shadow: none !important;
+}
+
+/* Subtle separation for watch page metadata and description box */
+ytd-watch-metadata #description,
+ytd-watch-metadata #description-inner,
+ytd-comments #header {
+  background-color: var(--oled-surface-1) !important;
+  border: 1px solid var(--oled-border) !important;
+}
+
+/* Live chat panels */
+yt-live-chat-renderer {
+  background-color: var(--oled-bg) !important;
+  border: 1px solid var(--oled-border) !important;
+}
+
+yt-live-chat-header-renderer,
+yt-live-chat-message-input-renderer {
+  background-color: var(--oled-surface-1) !important;
+  border-color: var(--oled-border) !important;
+}
+
+/* Desaturate overly bright notification badge */
+#notification-count,
+ytd-notification-topbar-button-renderer #notification-count {
+  background-color: var(--oled-red-indicator) !important;
+  color: var(--oled-text-bright) !important;
+}
